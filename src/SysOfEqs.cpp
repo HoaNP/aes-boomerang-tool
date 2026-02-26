@@ -16,7 +16,7 @@ Matrix AES192eqs(unsigned R) {
     v.emplace_back(1, i);
     v.emplace_back(1, i+16);
     v.emplace_back(1, i+32);
-    sys.emplace_back(move(v));
+    sys.emplace_back(std::move(v));
   }
   for (unsigned r = 0; r < R-1; ++r) {
     for (unsigned c = 0; c < 4; ++c) {
@@ -24,7 +24,7 @@ Matrix AES192eqs(unsigned R) {
         vector<pair<GFElement, int>> v;
         for (unsigned j = 0; j < 4; ++j) v.emplace_back(mc[(j + 4 - i)%4], (4*r+3)*16 + shiftRowsInv[4*c + j]);
         v.emplace_back(1, (4*r+4)*16 + 4*c + i);
-        sys.emplace_back(move(v));
+        sys.emplace_back(std::move(v));
       }
     }
   }
@@ -32,7 +32,7 @@ Matrix AES192eqs(unsigned R) {
     vector<pair<GFElement, int>> v;
     v.emplace_back(1, (4*R-1)*16 + i);
     v.emplace_back(1, (4*R)*16 + shiftRows[i]);
-    sys.emplace_back(move(v));
+    sys.emplace_back(std::move(v));
   }
   for (unsigned r = 0; r < R; ++r) {
     for (unsigned i = 0; i < 16; ++i) {
@@ -40,7 +40,7 @@ Matrix AES192eqs(unsigned R) {
       v.emplace_back(1, (4*r+4)*16 + i);
       v.emplace_back(1, (4*r+5)*16 + i);
       v.emplace_back(1, (4*r+6)*16 + i);
-      sys.emplace_back(move(v));
+      sys.emplace_back(std::move(v));
     }
   }
   for (unsigned r = 1; r <= R; ++r) {
@@ -56,7 +56,7 @@ Matrix AES192eqs(unsigned R) {
           v.emplace_back(1, -(u1 + j));
           v.emplace_back(1, u0 + i);
           v.emplace_back(1, u2 + i);
-          sys.emplace_back(move(v));
+          sys.emplace_back(std::move(v));
         }
       }
       else {
@@ -65,7 +65,7 @@ Matrix AES192eqs(unsigned R) {
           v.emplace_back(1, u0 + i);
           v.emplace_back(1, u1 + i);
           v.emplace_back(1, u2 + i);
-          sys.emplace_back(move(v));
+          sys.emplace_back(std::move(v));
         }
       }
     }
@@ -87,7 +87,7 @@ Matrix AES256eqs(unsigned R) {
     v.emplace_back(1, i);
     v.emplace_back(1, i+16);
     v.emplace_back(1, i+32);
-    sys.emplace_back(move(v));
+    sys.emplace_back(std::move(v));
   }
   for (unsigned r = 0; r < R-1; ++r) {
     for (unsigned c = 0; c < 4; ++c) {
@@ -95,7 +95,7 @@ Matrix AES256eqs(unsigned R) {
         vector<pair<GFElement, int>> v;
         for (unsigned j = 0; j < 4; ++j) v.emplace_back(mc[(j + 4 - i)%4], (4*r+3)*16 + shiftRowsInv[4*c + j]);
         v.emplace_back(1, (4*r+4)*16 + 4*c + i);
-        sys.emplace_back(move(v));
+        sys.emplace_back(std::move(v));
       }
     }
   }
@@ -103,7 +103,7 @@ Matrix AES256eqs(unsigned R) {
     vector<pair<GFElement, int>> v;
     v.emplace_back(1, (4*R-1)*16 + i);
     v.emplace_back(1, (4*R)*16 + shiftRows[i]);
-    sys.emplace_back(move(v));
+    sys.emplace_back(std::move(v));
   }
   for (unsigned r = 0; r < R; ++r) {
     for (unsigned i = 0; i < 16; ++i) {
@@ -111,7 +111,7 @@ Matrix AES256eqs(unsigned R) {
       v.emplace_back(1, (4*r+4)*16 + i);
       v.emplace_back(1, (4*r+5)*16 + i);
       v.emplace_back(1, (4*r+6)*16 + i);
-      sys.emplace_back(move(v));
+      sys.emplace_back(std::move(v));
     }
   }
   for (unsigned r = 2; r <= R; ++r) {
@@ -121,7 +121,7 @@ Matrix AES256eqs(unsigned R) {
       v.emplace_back(1, (4*r+1)*16 + i);
       v.emplace_back(1, (4*r+1)*16 + i-4);
       v.emplace_back(1, (4*r-7)*16 + i);
-      sys.emplace_back(move(v));
+      sys.emplace_back(std::move(v));
     }
     for (unsigned i = 0; i < 4; ++i) {
       unsigned j = ((r%2 == 0) ? (i+1)%4 : i) + 12;
@@ -130,7 +130,7 @@ Matrix AES256eqs(unsigned R) {
       v.emplace_back(1, -((4*r-3)*16 + j));
       v.emplace_back(1, (4*r+1)*16 + i);
       v.emplace_back(1, (4*r-7)*16 + i);
-      sys.emplace_back(move(v));
+      sys.emplace_back(std::move(v));
     }
   }
   return Matrix(sys);
@@ -150,7 +150,7 @@ Matrix AES128eqs(unsigned R) {
     v.emplace_back(1, i);
     v.emplace_back(1, i+16);
     v.emplace_back(1, i+32);
-    sys.emplace_back(move(v));
+    sys.emplace_back(std::move(v));
   }
   for (unsigned r = 0; r < R-1; ++r) {
     for (unsigned c = 0; c < 4; ++c) {
@@ -158,7 +158,7 @@ Matrix AES128eqs(unsigned R) {
         vector<pair<GFElement, int>> v;
         for (unsigned j = 0; j < 4; ++j) v.emplace_back(mc[(j + 4 - i)%4], (4*r+3)*16 + shiftRowsInv[4*c + j]);
         v.emplace_back(1, (4*r+4)*16 + 4*c + i);
-        sys.emplace_back(move(v));
+        sys.emplace_back(std::move(v));
       }
     }
   }
@@ -166,7 +166,7 @@ Matrix AES128eqs(unsigned R) {
     vector<pair<GFElement, int>> v;
     v.emplace_back(1, (4*R-1)*16 + i);
     v.emplace_back(1, (4*R)*16 + shiftRows[i]);
-    sys.emplace_back(move(v));
+    sys.emplace_back(std::move(v));
   }
   for (unsigned r = 0; r < R; ++r) {
     for (unsigned i = 0; i < 16; ++i) {
@@ -174,7 +174,7 @@ Matrix AES128eqs(unsigned R) {
       v.emplace_back(1, (4*r+4)*16 + i);
       v.emplace_back(1, (4*r+5)*16 + i);
       v.emplace_back(1, (4*r+6)*16 + i);
-      sys.emplace_back(move(v));
+      sys.emplace_back(std::move(v));
     }
   }
   for (unsigned r = 1; r <= R; ++r) {
@@ -184,7 +184,7 @@ Matrix AES128eqs(unsigned R) {
       v.emplace_back(1, (4*r+1)*16 + i);
       v.emplace_back(1, (4*r+1)*16 + i-4);
       v.emplace_back(1, (4*r-3)*16 + i);
-      sys.emplace_back(move(v));
+      sys.emplace_back(std::move(v));
     }
     for (unsigned i = 0; i < 4; ++i) {
       unsigned j = ((i+1)%4) + 12;
@@ -193,7 +193,7 @@ Matrix AES128eqs(unsigned R) {
       v.emplace_back(1, -((4*r-3)*16 + j));
       v.emplace_back(1, (4*r+1)*16 + i);
       v.emplace_back(1, (4*r-3)*16 + i);
-      sys.emplace_back(move(v));
+      sys.emplace_back(std::move(v));
     }
   }
   return Matrix(sys);

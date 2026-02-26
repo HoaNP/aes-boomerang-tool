@@ -3,7 +3,7 @@
 
 #include <vector>
 #include <map>
-#include "/opt/gurobi/linux64/include/gurobi_c++.h"
+#include "gurobi_c++.h"
 #include "Matrix.hpp"
 
 
