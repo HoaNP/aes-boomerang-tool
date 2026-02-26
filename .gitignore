@@ -1,0 +1,6 @@
+build/
+*.o
+*.deps
+*~
+Boom_$(GF_POLY)
+.DS_Store

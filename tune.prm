@@ -1,0 +1,7 @@
+#CutPasses  1
+#GomoryPasses  1
+Cuts 2
+MIPFocus 3
+#VarBranch 2
+LazyConstraints  1
+#TuneResults  1
