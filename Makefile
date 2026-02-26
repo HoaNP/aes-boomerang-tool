@@ -19,7 +19,7 @@ TARGET   := aes_boomerang_tool
 # AES Polynomial: 0x11b
 GF_POLY      := 0x11b
 USERDEFINES  := -DGF_POLY=$(GF_POLY)
-CFLAGS       := -O3 -mtune=native -march=native -Wall -std=c++11 -DNDEBUG
+CFLAGS       := -O3 -mtune=native -march=native -Wall -std=c++17 -DNDEBUG
 
 # Enable OpenMP only on Linux (macOS default clang often lacks it)
 ifeq ($(UNAME_S), Linux)
