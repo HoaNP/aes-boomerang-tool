@@ -17,7 +17,7 @@ The project uses a cross-platform Makefile that automatically detects your Opera
 
 1. **Clone the repository**:
    ```bash
-   git clone [https://github.com/HoaNP/aes-boomerang-tool.git](https://github.com/HoaNP/aes-boomerang-tool.git)
+   git clone https://github.com/HoaNP/aes-boomerang-tool.git
    cd aes-boomerang-tool
    ```
 2. **Compile the source code**:
@@ -67,5 +67,5 @@ make clean
 ## 🎓 References
 This implementation is based on the following academic works:
 
-1. **Main Paper**: Derbez, P., Euler, M., Fouque, P.A., & **Nguyen, P. H.** (2022). *"Revisiting Related-Key Boomerang attacks on AES using computer-aided tool"*. ASIACRYPT 2022. [Link](https://eprint.iacr.org/2022/725).
-2. **Key Recovery Tool**: We utilize and integrate the attack search framework from [cbouilla/AES-attacks-finder](https://github.com/cbouilla/AES-attacks-finder), originally associated with the paper *"Automatic Search of Attacks on Round-Reduced AES and Applications"* (CRYPTO 2011).
+1. **Main Paper**: Derbez, P., Euler, M., Fouque, P.A., & **Nguyen, P. H.** (2022). *"Revisiting Related-Key Boomerang attacks on AES using computer-aided tool"*. ASIACRYPT2022. [Eprint](https://eprint.iacr.org/2022/725), [DOI](https://doi.org/10.1007/978-3-031-22969-5_3).
+2. **Key Recovery Tool**: We utilize and integrate the attack search framework from [cbouilla/AES-attacks-finder](https://github.com/cbouilla/AES-attacks-finder), originally associated with the paper *"Automatic Search of Attacks on Round-Reduced AES and Applications"* (CRYPTO2011).
