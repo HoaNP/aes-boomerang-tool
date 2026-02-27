@@ -1,11 +1,11 @@
 # Automated AES Boomerang Attack Optimizer
 
-## 📌 Overview
+## Overview
 This repository provides a MILP (Mixed-Integer Linear Programming) framework designed to automate the search for Related-Key Boomerang attacks on the AES block cipher.
 
 Originally developed as part of research published at **ASIACRYPT 2022**, this version has been refactored for better usability, featuring cross-platform support (macOS/Linux), optimized build systems, and a modular directory structure.
 
-## 🛠 Installation
+## Installation
 
 ### Prerequisites
 To build and run this tool, you need:
@@ -30,7 +30,7 @@ The project uses a cross-platform Makefile that automatically detects your Opera
 3. **Verify the build**:
    After a successful build, an executable named `aes_boomerang_tool` will be generated in the root directory.
 
-## 🚀 Usage
+## Usage
 
 ### Basic Commands
 The tool allows you to search for boomerang attacks by specifying the number of AES rounds and the key size via command-line arguments.
@@ -58,13 +58,13 @@ To remove compiled object files and the executable, run:
 make clean
 ```
 
-## 📂 Project Structure
+## Project Structure
 * `src/`: Source code (.cpp)
 * `include/`: Header files (.hpp)
 * `ks_recovery/`: Key recovery procedures.
 
 
-## 🎓 References
+## References
 This implementation is based on the following academic works:
 
 1. **Main Paper**: Derbez, P., Euler, M., Fouque, P.A., & **Nguyen, P. H.** (2022). *"Revisiting Related-Key Boomerang attacks on AES using computer-aided tool"*. ASIACRYPT2022. [Eprint](https://eprint.iacr.org/2022/725), [DOI](https://doi.org/10.1007/978-3-031-22969-5_3).
